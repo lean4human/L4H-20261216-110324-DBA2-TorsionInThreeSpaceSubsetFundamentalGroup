@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-110324-DBA2-TorsionInThreeSpaceSubsetFundamentalGroup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b2499486bc438b702c2c9e389748391ec5b7e2dbd6737cfc716ac4f3862fd42c",
+      "source": {
+        "revision": "3eef8939021d6f5dd8ca8b70b96c84e7abf638d4",
+        "path": "README.md",
+        "sha256": "e49f784b86ad8e05058296fe2bdca8f6f42233520cc2b9df20e16786d43399bf",
+        "authors": [
+          "Ancient/folklore (Open Problem Garden)"
+        ],
+        "locator": "Open Problem Garden, node 37151, Problem",
+        "prior_credit": "The Garden records a folklore question. Its title and the dimensional comparisons require nontrivial torsion."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist $S\\subseteq\\mathbb R^3$ and a point $x\\in S$ such that $\\pi_1(S,x)$ contains a nonidentity element of finite order?",
+          "title": "Torsion in the fundamental group of a subset of three-space",
+          "value": "The set may be arbitrarily irregular."
+        },
+        "zh": {
+          "statement": "是否存在子集 $S\\subseteq\\mathbb R^3$ 和点 $x\\in S$，使 $\\pi_1(S,x)$ 含有非单位的有限阶元素？",
+          "title": "三维空间子集的基本群能否有非平凡扭元",
+          "value": "允许子集没有任何局部正则性。"
+        }
+      }
+    }
+  }
 }
