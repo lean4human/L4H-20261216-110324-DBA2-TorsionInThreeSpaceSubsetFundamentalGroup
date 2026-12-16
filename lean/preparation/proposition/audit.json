@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset has no basepoint and cannot be a witness.",
+      "clause": "subset",
+      "conclusion": "The witness subset is part of the existential claim.",
+      "definitions": "A subset carries the subspace topology of three-space.",
+      "dependencies": "Uses sets in a Euclidean space of Mathlib.",
+      "hypotheses": "No regularity is assumed on the subset, as on the page.",
+      "nonvacuity": "Compact witnesses exist one dimension higher.",
+      "quantifiers": "Existential over all subsets of the ambient space.",
+      "scope_and_credit": "The page asks for a subset with no further condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The planar and higher cases are separate rows.",
+      "clause": "dimension",
+      "conclusion": "Only the three-dimensional case is asked.",
+      "definitions": "Three-space is the Euclidean space on three coordinates.",
+      "dependencies": "Uses the Euclidean space instance of Mathlib.",
+      "hypotheses": "No other dimension enters this point.",
+      "nonvacuity": "The other dimensions have known answers.",
+      "quantifiers": "The dimension is fixed to three by the target.",
+      "scope_and_credit": "The page names three-space in the problem line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subset with one point has a trivial group.",
+      "clause": "point",
+      "conclusion": "The fundamental group is taken at that basepoint.",
+      "definitions": "The basepoint is an element of the subset type.",
+      "dependencies": "Uses the coercion of a set to a type.",
+      "hypotheses": "The basepoint must lie in the subset.",
+      "nonvacuity": "Any nonempty subset supplies a basepoint.",
+      "quantifiers": "Existential over basepoints in the subset.",
+      "scope_and_credit": "The page writes of the fundamental group of the subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has finite order and is excluded.",
+      "clause": "element",
+      "conclusion": "The element is the witness of torsion.",
+      "definitions": "The group is the fundamental group of Mathlib at that point.",
+      "dependencies": "Uses the fundamental group of the pinned Mathlib.",
+      "hypotheses": "The element is required to differ from the identity.",
+      "nonvacuity": "Nonidentity elements occur in dimension four.",
+      "quantifiers": "Existential over elements of the fundamental group.",
+      "scope_and_credit": "The page asks for an element of the fundamental group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent one would force the identity, which is excluded.",
+      "clause": "order",
+      "conclusion": "Together these say the element has finite order above one.",
+      "definitions": "Finite order means a positive power is the identity.",
+      "dependencies": "Uses powers in a group and the order on naturals.",
+      "hypotheses": "The exponent is positive and the element nontrivial.",
+      "nonvacuity": "Order two is the case realized in dimension four.",
+      "quantifiers": "Existential over positive natural exponents.",
+      "scope_and_credit": "The page says an element of finite order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa093f7b98a6b1ccfdedd53ed5f661adc6abd02dda0a27d5ce2f9f585502163e",
+  "repository": "lean4human/L4H-20261216-110324-DBA2-TorsionInThreeSpaceSubsetFundamentalGroup",
+  "reviewer_operation": "site-review-zPzv25o5a738-kLyYYXcoPp7nG6e56Fl5m-miGYGRXQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed question asks whether a subset of three-space has a fundamental group with an element of finite order. The target asks exactly for a subset, a basepoint, a nonidentity element and a positive power of it equal to the identity, with nothing added and nothing dropped.",
+  "source_digest": "e49f784b86ad8e05058296fe2bdca8f6f42233520cc2b9df20e16786d43399bf",
+  "target_id": "proposition"
+}

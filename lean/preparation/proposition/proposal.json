@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a subset",
+      "id": "subset",
+      "lean_fragment": "S : Set (EuclideanSpace ℝ (Fin d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathbb R^3",
+      "id": "dimension",
+      "lean_fragment": "torsion37151 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its fundamental group",
+      "id": "point",
+      "lean_fragment": "x : S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an element",
+      "id": "element",
+      "lean_fragment": "g : FundamentalGroup S x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite order",
+      "id": "order",
+      "lean_fragment": "0 < n ∧ g ≠ 1 ∧ g ^ n = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3eef8939021d6f5dd8ca8b70b96c84e7abf638d4",
+  "reading": {
+    "en": {
+      "contribution": "The set may be arbitrarily irregular.",
+      "credit": "The Garden records a folklore question. Its title and the dimensional comparisons require nontrivial torsion.",
+      "motivation": "A positive example could be confined to the compact image of a null-homotopy of a loop power. The loop would remain essential there, since a contraction there would also work in the original set.",
+      "statement": "Does there exist $S\\subseteq\\mathbb R^3$ and a point $x\\in S$ such that $\\pi_1(S,x)$ contains a nonidentity element of finite order?",
+      "title": "Torsion in the fundamental group of a subset of three-space"
+    },
+    "zh": {
+      "contribution": "允许子集没有任何局部正则性。",
+      "credit": "题库将此题列为流传已久的问题。由题目标题和各维数的对照可知，这里问的是非平凡扭元。",
+      "motivation": "若有正例，可取环路幂的一次零伦的紧像。原环路在像中仍不能收缩，否则它在原子集中也能收缩。",
+      "statement": "是否存在子集 $S\\subseteq\\mathbb R^3$ 和点 $x\\in S$，使 $\\pi_1(S,x)$ 含有非单位的有限阶元素？",
+      "title": "三维空间子集的基本群能否有非平凡扭元"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-110324-DBA2-TorsionInThreeSpaceSubsetFundamentalGroup",
+  "review_scope": {
+    "boundary_cases": "The empty set has no basepoint. A disconnected set contributes via the component of the chosen point. The exponent may be any positive integer. The condition g ≠ 1 rules out n = 1.",
+    "correspondence": {
+      "conclusion": "A nonidentity element with a positive power equal to one has finite order greater than one. Conversely its order supplies the exponent.",
+      "correspondence": "The same finite-order test is used in the three dimension cases. The exponent need not be minimal.",
+      "definitions": "The subtype carries the subspace topology. FundamentalGroup S x uses loops based at x modulo homotopy relative to the endpoints.",
+      "hypotheses": "The quantifiers over the subset and basepoint are existential. No compactness or local hypothesis is imposed.",
+      "reviewer": "site-review-zPzv25o5a738-kLyYYXcoPp7nG6e56Fl5m-miGYGRXQ",
+      "scope": "The identity is excluded as required by the title, the negative planar answer and the equivalent torsion-free wording in revision 6 of MathOverflow 4478.",
+      "source_statement": "Does there exist $S\\subseteq\\mathbb R^3$ and a point $x\\in S$ such that $\\pi_1(S,x)$ contains a nonidentity element of finite order?"
+    },
+    "dependencies": "Mathlib fundamental groups of pointed subspaces of finite-dimensional real Euclidean space.",
+    "domains": "Use the subspace topology. Choose the basepoint in the subset. A witness is a group element different from the identity whose positive integral power is the identity.",
+    "nonvacuity": "A circle in a coordinate plane gives a nontrivial fundamental group. No torsion witness is presupposed.",
+    "preparer": "site-publication-3eef8939021d6f5dd8ca8b70b96c84e7abf638d4",
+    "reviewer": "site-review-zPzv25o5a738-kLyYYXcoPp7nG6e56Fl5m-miGYGRXQ",
+    "source_sha256": "e49f784b86ad8e05058296fe2bdca8f6f42233520cc2b9df20e16786d43399bf",
+    "target_digest": "b2499486bc438b702c2c9e389748391ec5b7e2dbd6737cfc716ac4f3862fd42c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ancient/folklore (Open Problem Garden)"
+    ],
+    "locator": "Open Problem Garden, node 37151, Problem",
+    "path": "README.md",
+    "prior_credit": "The Garden records a folklore question. Its title and the dimensional comparisons require nontrivial torsion.",
+    "revision": "3eef8939021d6f5dd8ca8b70b96c84e7abf638d4",
+    "sha256": "e49f784b86ad8e05058296fe2bdca8f6f42233520cc2b9df20e16786d43399bf"
+  },
+  "source_digest": "e49f784b86ad8e05058296fe2bdca8f6f42233520cc2b9df20e16786d43399bf",
+  "sources": {
+    "README.md": {
+      "sha256": "e49f784b86ad8e05058296fe2bdca8f6f42233520cc2b9df20e16786d43399bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup\nimport Mathlib.Analysis.InnerProductSpace.PiL2\n\ndef torsion37151 (d : ℕ) : Prop :=\n  ∃ (S : Set (EuclideanSpace ℝ (Fin d))) (x : S) (g : FundamentalGroup S x)\n    (n : ℕ), 0 < n ∧ g ≠ 1 ∧ g ^ n = 1\n\ndef wishpool_target_prop : Prop :=\n  torsion37151 3",
+    "state": "preparing",
+    "target_digest": "b2499486bc438b702c2c9e389748391ec5b7e2dbd6737cfc716ac4f3862fd42c"
+  },
+  "target_id": "proposition"
+}
